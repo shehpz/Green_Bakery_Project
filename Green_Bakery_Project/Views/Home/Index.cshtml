@@ -1,0 +1,212 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+    <main>
+        <div class="container py-4">
+            <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+                <span class="badge text-bg-success me-2">Kampanya</span>
+                <span><strong>1000 TL ve üzeri</strong> alışverişlerinizde kargo bedava!</span>
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+
+            <section class="text-center py-4">
+                <span class="badge rounded-pill text-bg-warning mb-2">Her gün taze</span>
+                <h1 class="display-5 fw-bold text-success">Fırından sofranıza, sevgiyle</h1>
+                <p class="lead text-secondary">Günlük hazırlanan ekmek, pasta ve tatlılarımızı keşfedin.</p>
+                <a class="btn btn-success btn-lg me-2" href="#urunler">Ürünleri İncele</a>
+                <a class="btn btn-outline-success btn-lg" href="#siparis">Hemen Sipariş Ver</a>
+            </section>
+
+            <section id="urunler" class="py-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                    <div>
+                        <h2 class="h2 mb-1">Öne Çıkan Ürünler</h2>
+                        <p class="text-secondary mb-0">Favori lezzetlerimiz şimdi indirimli.</p>
+                    </div>
+                    <span class="badge text-bg-danger">Seçili ürünlerde %20'ye varan indirim</span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                                 class="card-img-top" alt="Yeni pişmiş ekşi mayalı ekmek" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge text-bg-success align-self-start mb-2">Çok Satan</span>
+                                <h3 class="card-title h5">Ekşi Mayalı Ekmek</h3>
+                                <p class="card-text text-secondary">
+                                    Doğal mayayla uzun sürede fermente edilmiş, çıtır
+                                    kabuklu ekmek.
+                                </p>
+                                <div class="mt-auto">
+                                    <p class="mb-3">
+                                        <del class="text-secondary me-2">₺90</del><strong class="text-success fs-5">₺75</strong>
+                                    </p>
+                                    <button type="button" class="btn btn-success w-100">Sepete Ekle</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                                 class="card-img-top" alt="Çikolatalı doğum günü pastası" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge text-bg-danger align-self-start mb-2">%15 İndirim</span>
+                                <h3 class="card-title h5">Çikolatalı Pasta</h3>
+                                <p class="card-text text-secondary">
+                                    Yoğun çikolata kreması ve yumuşacık kek katlarıyla
+                                    özel günlerinize eşlik eder.
+                                </p>
+                                <div class="mt-auto">
+                                    <p class="mb-3">
+                                        <del class="text-secondary me-2">₺400</del><strong class="text-success fs-5">₺340</strong>
+                                    </p>
+                                    <button type="button" class="btn btn-success w-100">Sepete Ekle</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                                 class="card-img-top" alt="Taze kruvasan" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge text-bg-warning">Günün Favorisi</span>
+                                <h3 class="card-title h5 mt-2">Tereyağlı Kruvasan</h3>
+                                <p class="card-text text-secondary">
+                                    Kat kat hamuru ve tereyağı kokusuyla kahvaltıların
+                                    vazgeçilmezi.
+                                </p>
+                                <div class="mt-auto">
+                                    <p class="mb-3">
+                                        <del class="text-secondary me-2">₺60</del><strong class="text-success fs-5">₺50</strong>
+                                    </p>
+                                    <button type="button" class="btn btn-success w-100">Sepete Ekle</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+                                 class="card-img-top" alt="Renkli cupcake çeşitleri" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge text-bg-info">Yeni</span>
+                                <h3 class="card-title h5 mt-2">Vanilyalı Cupcake</h3>
+                                <p class="card-text text-secondary">
+                                    Vanilyalı kremayla süslenmiş, tek kişilik yumuşacık
+                                    mini kek.
+                                </p>
+                                <div class="mt-auto">
+                                    <p class="mb-3">
+                                        <del class="text-secondary me-2">₺50</del><strong class="text-success fs-5">₺40</strong>
+                                    </p>
+                                    <button type="button" class="btn btn-success w-100">Sepete Ekle</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-5" aria-labelledby="fiyatlar-baslik">
+                <h2 id="fiyatlar-baslik" class="h3 mb-3">Ürün ve Fiyat Listesi</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered align-middle mb-0">
+                        <thead class="table-success">
+                            <tr>
+                                <th scope="col">Ürün</th>
+                                <th scope="col">Kategori</th>
+                                <th scope="col">Eski Fiyat</th>
+                                <th scope="col">Güncel Fiyat</th>
+                                <th scope="col">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Ekşi Mayalı Ekmek</th>
+                                <td>Ekmek</td>
+                                <td><del>₺90</del></td>
+                                <td>₺75</td>
+                                <td><span class="badge text-bg-success">Stokta</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Çikolatalı Pasta</th>
+                                <td>Pasta</td>
+                                <td><del>₺400</del></td>
+                                <td>₺340</td>
+                                <td><span class="badge text-bg-success">Stokta</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tereyağlı Kruvasan</th>
+                                <td>Unlu Mamul</td>
+                                <td><del>₺60</del></td>
+                                <td>₺50</td>
+                                <td><span class="badge text-bg-warning">Sınırlı</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Vanilyalı Cupcake</th>
+                                <td>Tatlı</td>
+                                <td><del>₺50</del></td>
+                                <td>₺40</td>
+                                <td><span class="badge text-bg-success">Stokta</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="siparis" class="py-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-8">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <h2 class="h3">Sipariş Formu</h2>
+                                <p class="text-secondary">Sipariş talebinizi bırakın, sizinle iletişime geçelim.</p>
+                                <form>
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-6">
+                                            <label for="customerName" class="form-label">Ad Soyad</label>
+                                            <input type="text" class="form-control" id="customerName" name="name"
+                                                   autocomplete="name" required>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <label for="customerEmail" class="form-label">E-posta</label>
+                                            <input type="email" class="form-control" id="customerEmail" name="email"
+                                                   autocomplete="email" required>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <label for="product" class="form-label">Ürün</label>
+                                            <select class="form-select" id="product" name="product" required>
+                                                <option value="" selected disabled>Ürün seçiniz</option>
+                                                <option>Ekşi Mayalı Ekmek</option>
+                                                <option>Çikolatalı Pasta</option>
+                                                <option>Tereyağlı Kruvasan</option>
+                                                <option>Vanilyalı Cupcake</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <label for="quantity" class="form-label">Adet</label>
+                                            <input type="number" class="form-control" id="quantity" name="quantity"
+                                                   min="1" value="1" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="orderNote" class="form-label">Sipariş notu</label>
+                                            <textarea class="form-control" id="orderNote" name="note" rows="3"
+                                                      placeholder="Varsa özel isteğinizi yazın"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-success">Sipariş Talebi Gönder</button>
+                                            <button type="reset" class="btn btn-outline-secondary ms-2">Temizle</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+

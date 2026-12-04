@@ -1,0 +1,101 @@
+﻿@{
+    ViewBag.Title = "Contact";
+}
+<main class="container py-4">
+    <section class="text-center py-4">
+        <span class="badge rounded-pill text-bg-warning mb-2">Size yardımcı olmaktan mutluluk duyarız</span>
+        <h1 class="display-5 fw-bold text-success">Bizimle İletişime Geçin</h1>
+        <p class="lead text-secondary mb-0">Sorularınız, istekleriniz ve geri bildirimleriniz için formu doldurun.</p>
+    </section>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white px-4 py-3">
+                    <h2 class="h4 mb-1">İletişim Formu</h2>
+                    <p class="mb-0 small text-white-50">Size ulaşabilmemiz için bilgilerinizi paylaşın.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form action="mailto:" method="post" enctype="text/plain">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="name" class="form-label">Adınız</label>
+                                <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="email" class="form-label">E-posta</label>
+                                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="phone" class="form-label">Telefon</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="555 123 4567" autocomplete="tel" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="subject" class="form-label">İletişim kurmak istediğiniz personel</label>
+                                <select class="form-select" id="subject" name="subject">
+                                    <option value="genel">Genel</option>
+                                    <option value="satis">Satış</option>
+                                    <option value="destek">Destek</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="quantity" class="form-label">Destek almak istediğiniz ürün sayısı</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="1">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="date" class="form-label">Tarih</label>
+                                <input type="date" class="form-control" id="date" name="date" value="2026-01-01" min="2026-01-01">
+                            </div>
+                            <div class="col-12">
+                                <fieldset>
+                                    <legend class="form-label fs-6 mb-2">Konu</legend>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" id="sikayet" name="konu" value="sikayet">
+                                            <label class="form-check-label" for="sikayet">Şikayet</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" id="istek" name="konu" value="istek">
+                                            <label class="form-check-label" for="istek">İstek</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-12">
+                                <fieldset>
+                                    <legend class="form-label fs-6 mb-2">Dönüş türü</legend>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="response-email" name="checkbox" value="email">
+                                            <label class="form-check-label" for="response-email">E-posta</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="response-phone" name="checkbox" value="telefon">
+                                            <label class="form-check-label" for="response-phone">Telefon</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="response-sms" name="checkbox" value="sms">
+                                            <label class="form-check-label" for="response-sms">SMS</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-12">
+                                <label for="description" class="form-label">Açıklama</label>
+                                <textarea class="form-control" id="description" name="Açılama girin:" rows="4" placeholder="Mesajınızı yazın (opsiyonel)"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="file" class="form-label">Görsel yükleyin <span class="text-secondary small">(.jpeg formatında)</span></label>
+                                <input type="file" class="form-control" id="file" name="file " accept=".jpeg">
+                            </div>
+                            <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-2">
+                                <button type="submit" class="btn btn-success px-4">Gönder</button>
+                                <button type="reset" class="btn btn-outline-secondary px-4">Formu Temizle</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<main>
+    <div class="container py-4">
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+            <span class="badge text-bg-success me-2">Kampanya</span>
+            <span><strong>1000 TL ve üzeri</strong> alışverişlerinizde kargo bedava!</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+
+        <section class="text-center py-4">
+            <span class="badge rounded-pill text-bg-warning mb-2">Her gün taze</span>
+            <h1 class="display-5 fw-bold text-success">Fırından sofranıza, sevgiyle</h1>
+            <p class="lead text-secondary">Günlük hazırlanan ekmek, pasta ve tatlılarımızı keşfedin.</p>
+
+        </section>
+
+        <section class="py-5" aria-labelledby="fiyatlar-baslik">
+            <h2 id="fiyatlar-baslik" class="h3 mb-3">Ürün ve Fiyat Listesi</h2>
+            <div class="table-responsive border border-success rounded-3 overflow-hidden">
+                <table class="table table-striped-columns table-hover table-bordered align-middle mb-0" style="--bs-table-border-color: #198754;">
+                    <thead class="table-success">
+                        <tr>
+                            <th scope="col">Ürün</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Eski Fiyat</th>
+                            <th scope="col">Güncel Fiyat</th>
+                            <th scope="col">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Ekşi Mayalı Ekmek</th><td>Ekmek</td><td><del>₺90</del></td><td>₺75</td><td><span class="badge text-bg-success">Stokta</span></td></tr>
+                        <tr><th scope="row">Çikolatalı Pasta</th><td>Pasta</td><td><del>₺400</del></td><td>₺340</td><td><span class="badge text-bg-success">Stokta</span></td></tr>
+                        <tr><th scope="row">Tereyağlı Kruvasan</th><td>Unlu Mamul</td><td><del>₺60</del></td><td>₺50</td><td><span class="badge text-bg-warning">Sınırlı</span></td></tr>
+                        <tr><th scope="row">Vanilyalı Cupcake</th><td>Tatlı</td><td><del>₺50</del></td><td>₺40</td><td><span class="badge text-bg-success">Stokta</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
