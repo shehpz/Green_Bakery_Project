@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Data.Entity;
+using Green_Bakery_Project.Models.Account;
+using Green_Bakery_Project.Models.Shop;
+
+namespace Green_Bakery_Project.Models
+{
+    public class Green_Bakery_DbContext : DbContext
+    {
+        public Green_Bakery_DbContext() : base("name=Green_BakeryDB")
+        {
+        }
+        public DbSet<User> UsersTable { get; set; }
+        public DbSet<Admin> AdminsTable { get; set; }
+        public DbSet<Product> ProductsTable { get; set; }
+
+    }
+}
