@@ -196,6 +196,7 @@
     <Content Include="Views\Admin\Login.cshtml" />
     <Content Include="Views\Shared\Admin_Panel_Layout.cshtml" />
     <Content Include="Views\AdminPanel\Dashboard.cshtml" />
+    <Content Include="Views\AdminPanel\Products.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

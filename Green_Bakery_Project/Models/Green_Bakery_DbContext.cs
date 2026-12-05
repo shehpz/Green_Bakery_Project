@@ -16,6 +16,7 @@ namespace Green_Bakery_Project.Models
         public DbSet<User> UsersTable { get; set; }
         public DbSet<Admin> AdminsTable { get; set; }
         public DbSet<Product> ProductsTable { get; set; }
+        
 
     }
 }

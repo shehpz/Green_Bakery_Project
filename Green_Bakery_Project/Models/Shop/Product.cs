@@ -20,6 +20,7 @@ namespace Green_Bakery_Project.Models.Shop
         public string ProductPrice { get; set; } = string.Empty;
         [StringLength(50)]
         public string ProductInfo { get; set; } = string.Empty;
+        public Boolean ProductStatus { get; set; }
 
     }
 }

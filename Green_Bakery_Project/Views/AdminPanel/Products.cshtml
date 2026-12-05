@@ -1,0 +1,105 @@
+﻿@model System.Collections.Generic.IEnumerable<Green_Bakery_Project.Models.Shop.Product>
+@using System.Linq
+
+@{
+    ViewBag.Title = "Ürünler";
+    Layout = "~/Views/Shared/Admin_Panel_Layout.cshtml";
+}
+
+<section class="products-page" aria-labelledby="products-title">
+    <div class="products-page-heading">
+        <div>
+            <span class="products-eyebrow">Mağaza yönetimi</span>
+            <h1 id="products-title">Ürünler</h1>
+            <p>Ürünlerinizi kart veya liste görünümünde inceleyin.</p>
+        </div>
+        <span class="products-count">Toplam @(Model == null ? 0 : Model.Count()) ürün</span>
+    </div>
+
+    <div class="products-view-switch nav nav-pills" id="productsViewTabs" role="tablist" aria-label="Ürün görünümü">
+        <button class="nav-link active" id="products-cards-tab" data-bs-toggle="pill" data-bs-target="#products-cards" type="button" role="tab" aria-controls="products-cards" aria-selected="true">
+            <span aria-hidden="true">▦</span> Kart görünümü
+        </button>
+        <button class="nav-link" id="products-list-tab" data-bs-toggle="pill" data-bs-target="#products-list" type="button" role="tab" aria-controls="products-list" aria-selected="false">
+            <span aria-hidden="true">☷</span> Liste görünümü
+        </button>
+    </div>
+
+    <div class="tab-content" id="productsViewContent">
+        <div class="tab-pane fade show active" id="products-cards" role="tabpanel" aria-labelledby="products-cards-tab" tabindex="0">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="products-empty-state">
+                    <span class="products-empty-icon" aria-hidden="true">▦</span>
+                    <h2>Henüz ürün yok</h2>
+                    <p>ProductsTable tablosunda listelenecek bir ürün bulunamadı.</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var product in Model)
+                    {
+                        <div class="col-12 col-sm-6 col-xl-4">
+                            <article class="product-card">
+                                <div class="product-card-art" aria-hidden="true">
+                                    <span class="product-card-art-mark">@(string.IsNullOrWhiteSpace(product.ProductName) ? "Ü" : product.ProductName.Substring(0, 1).ToUpper())</span>
+                                    <span class="product-card-art-label">YEŞİL FIRIN</span>
+                                </div>
+                                <div class="product-card-body">
+                                    <div class="product-card-title-row">
+                                        <h2>@(product.ProductName ?? "İsimsiz ürün")</h2>
+                                        <span class="product-status-badge @(product.ProductStatus ? "is-active" : "is-inactive")">@(product.ProductStatus ? "Aktif" : "Pasif")</span>
+                                    </div>
+                                    <p class="product-card-info">@(string.IsNullOrWhiteSpace(product.ProductInfo) ? "Ürün açıklaması eklenmemiş." : product.ProductInfo)</p>
+                                    <div class="product-card-footer">
+                                        <span class="product-price">@(string.IsNullOrWhiteSpace(product.ProductPrice) ? "Belirtilmedi" : product.ProductPrice) <small>₺</small></span>
+                                        <span class="product-id">#@product.ProductId</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="tab-pane fade" id="products-list" role="tabpanel" aria-labelledby="products-list-tab" tabindex="0">
+            <div class="products-table-wrap">
+                <div class="table-responsive">
+                    <table class="table products-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ürün</th>
+                                <th scope="col">Açıklama</th>
+                                <th scope="col">Fiyat</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Ürün No</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model == null || !Model.Any())
+                            {
+                                <tr><td class="products-table-empty" colspan="5">Listelenecek ürün bulunamadı.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var product in Model)
+                                {
+                                    <tr>
+                                        <th scope="row">@(product.ProductName ?? "İsimsiz ürün")</th>
+                                        <td>@(string.IsNullOrWhiteSpace(product.ProductInfo) ? "—" : product.ProductInfo)</td>
+                                        <td class="product-table-price">@(string.IsNullOrWhiteSpace(product.ProductPrice) ? "Belirtilmedi" : product.ProductPrice) ₺</td>
+                                        <td><span class="product-status-badge @(product.ProductStatus ? "is-active" : "is-inactive")">@(product.ProductStatus ? "Aktif" : "Pasif")</span></td>
+                                        <td class="product-id">#@product.ProductId</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

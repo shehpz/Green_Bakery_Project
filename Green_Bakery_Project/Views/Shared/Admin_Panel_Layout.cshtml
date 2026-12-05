@@ -1,4 +1,15 @@
 ﻿<!DOCTYPE html>
+@{
+    var currentController = ViewContext.RouteData.Values["controller"] as string ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"] as string ?? string.Empty;
+    var isDashboardPage = System.String.Equals(currentController, "AdminPanel", System.StringComparison.OrdinalIgnoreCase)
+        && System.String.Equals(currentAction, "Dashboard", System.StringComparison.OrdinalIgnoreCase);
+    var isStoreHomePage = System.String.Equals(currentController, "Home", System.StringComparison.OrdinalIgnoreCase)
+        && System.String.Equals(currentAction, "Index", System.StringComparison.OrdinalIgnoreCase);
+    var isProductsPage = System.String.Equals(currentController, "AdminPanel", System.StringComparison.OrdinalIgnoreCase)
+        && System.String.Equals(currentAction, "Products", System.StringComparison.OrdinalIgnoreCase);
+    var isStorePage = isStoreHomePage || isProductsPage;
+}
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -49,23 +60,23 @@
 
             <nav class="admin-nav" id="adminNavigation">
                 <div class="admin-nav-group">
-                    <button class="admin-nav-heading" type="button" data-bs-toggle="collapse" data-bs-target="#generalMenu" aria-expanded="true" aria-controls="generalMenu">
+                    <button class="admin-nav-heading" type="button" data-bs-toggle="collapse" data-bs-target="#generalMenu" aria-expanded="@(isDashboardPage ? "true" : "false")" aria-controls="generalMenu">
                         <span>Genel</span><span class="admin-chevron" aria-hidden="true"></span>
                     </button>
-                    <div class="collapse show" id="generalMenu">
+                    <div class="collapse @(isDashboardPage ? "show" : "")" id="generalMenu">
                         <div class="admin-nav-links">
-                            <a class="admin-nav-link active" href="@Url.Action("Dashboard", "AdminPanel")">Genel Bakış</a>
+                            <a class="admin-nav-link @(isDashboardPage ? "active" : "")" href="@Url.Action("Dashboard", "AdminPanel")" @(isDashboardPage ? "aria-current=page" : "")>Genel Bakış</a>
                         </div>
                     </div>
                 </div>
                 <div class="admin-nav-group">
-                    <button class="admin-nav-heading" type="button" data-bs-toggle="collapse" data-bs-target="#storeMenu" aria-expanded="false" aria-controls="storeMenu">
+                    <button class="admin-nav-heading" type="button" data-bs-toggle="collapse" data-bs-target="#storeMenu" aria-expanded="@(isStorePage ? "true" : "false")" aria-controls="storeMenu">
                         <span>Mağaza</span><span class="admin-chevron" aria-hidden="true"></span>
                     </button>
-                    <div class="collapse" id="storeMenu">
+                    <div class="collapse @(isStorePage ? "show" : "")" id="storeMenu">
                         <div class="admin-nav-links">
-                            <a class="admin-nav-link" href="@Url.Action("Index", "Home")">Ana Sayfa</a>
-                            <a class="admin-nav-link" href="@Url.Action("Products", "Home")">Ürünler</a>
+                            <a class="admin-nav-link @(isStoreHomePage ? "active" : "")" href="@Url.Action("Index", "Home")" @(isStoreHomePage ? "aria-current=page" : "")>Ana Sayfa</a>
+                            <a class="admin-nav-link @(isProductsPage ? "active" : "")" href="@Url.Action("Products", "AdminPanel")" @(isProductsPage ? "aria-current=page" : "")>Ürünler</a>
                         </div>
                     </div>
                 </div>
