@@ -52,9 +52,17 @@ namespace Green_Bakery_Project.Controllers
             
 
             Session["AdminId"] = admin.AdminId;
-            return RedirectToAction("Index", "Home");
+            Session["AdminUsername"] = admin.Username;
+            return RedirectToAction("Dashboard", "AdminPanel");
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Logout()
+        {
+            Session.Clear();
+            Session.Abandon();
+            return RedirectToAction("Login", "Admin");
         }
 
-        
     }
 }
