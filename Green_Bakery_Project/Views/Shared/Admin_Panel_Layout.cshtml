@@ -8,7 +8,9 @@
         && System.String.Equals(currentAction, "Index", System.StringComparison.OrdinalIgnoreCase);
     var isProductsPage = System.String.Equals(currentController, "AdminPanel", System.StringComparison.OrdinalIgnoreCase)
         && System.String.Equals(currentAction, "Products", System.StringComparison.OrdinalIgnoreCase);
-    var isStorePage = isStoreHomePage || isProductsPage;
+    var isOrdersPage = System.String.Equals(currentController, "AdminPanel", System.StringComparison.OrdinalIgnoreCase)
+        && System.String.Equals(currentAction, "Orders", System.StringComparison.OrdinalIgnoreCase);
+    var isStorePage = isStoreHomePage || isProductsPage || isOrdersPage;
 }
 <html lang="tr">
 <head>
@@ -77,6 +79,7 @@
                         <div class="admin-nav-links">
                             <a class="admin-nav-link @(isStoreHomePage ? "active" : "")" href="@Url.Action("Index", "Home")" @(isStoreHomePage ? "aria-current=page" : "")>Ana Sayfa</a>
                             <a class="admin-nav-link @(isProductsPage ? "active" : "")" href="@Url.Action("Products", "AdminPanel")" @(isProductsPage ? "aria-current=page" : "")>Ürünler</a>
+                            <a class="admin-nav-link @(isOrdersPage ? "active" : "")" href="@Url.Action("Orders", "AdminPanel")" @(isOrdersPage ? "aria-current=page" : "")>Siparişler</a>
                         </div>
                     </div>
                 </div>

@@ -137,6 +137,7 @@
     <Compile Include="Models\Account\Admin.cs" />
     <Compile Include="Models\Account\User.cs" />
     <Compile Include="Models\Green_Bakery_DbContext.cs" />
+    <Compile Include="Models\Shop\Order.cs" />
     <Compile Include="Models\Shop\Product.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -197,6 +198,7 @@
     <Content Include="Views\Shared\Admin_Panel_Layout.cshtml" />
     <Content Include="Views\AdminPanel\Dashboard.cshtml" />
     <Content Include="Views\AdminPanel\Products.cshtml" />
+    <Content Include="Views\AdminPanel\Orders.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

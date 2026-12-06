@@ -22,5 +22,6 @@ namespace Green_Bakery_Project.Models.Shop
         public string ProductInfo { get; set; } = string.Empty;
         public Boolean ProductStatus { get; set; }
 
+        public virtual ICollection<Order> Orders { get; set; } = new HashSet<Order>();
     }
 }

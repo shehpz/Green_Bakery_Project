@@ -35,6 +35,19 @@ namespace Green_Bakery_Project.Controllers
 
             return View(products);
         }
+        public ActionResult Orders()
+        {
+            if (Session["AdminId"] == null)
+            {
+                return RedirectToAction("Login", "Admin");
+            }
+            List<Order> orders;
+            using (var db = new Green_Bakery_DbContext())
+            {
+                orders = db.OrdersTable.OrderBy(order => order.OrderId).ToList();
+            }
+            return View(orders);
+        }
         public ActionResult Logout()
         {
             Session.Clear();
