@@ -7,13 +7,30 @@
 }
 
 <section class="products-page" aria-labelledby="products-title">
+    @if (TempData["ProductSuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["ProductSuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["ProductErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ProductErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
     <div class="products-page-heading">
         <div>
             <span class="products-eyebrow">Mağaza yönetimi</span>
             <h1 id="products-title">Ürünler</h1>
             <p>Ürünlerinizi kart veya liste görünümünde inceleyin.</p>
         </div>
-        <span class="products-count">Toplam @(Model == null ? 0 : Model.Count()) ürün</span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="products-count">Toplam @(Model == null ? 0 : Model.Count()) ürün</span>
+            <a class="btn btn-success" href="@Url.Action("AddProduct", "AdminPanel")">Yeni ürün</a>
+        </div>
     </div>
 
     <div class="products-view-switch nav nav-pills" id="productsViewTabs" role="tablist" aria-label="Ürün görünümü">
@@ -54,8 +71,10 @@
                                     <p class="product-card-info">@(string.IsNullOrWhiteSpace(product.ProductInfo) ? "Ürün açıklaması eklenmemiş." : product.ProductInfo)</p>
                                     <div class="product-card-footer">
                                         <span class="product-price">@(string.IsNullOrWhiteSpace(product.ProductPrice) ? "Belirtilmedi" : product.ProductPrice) <small>₺</small></span>
+                                        <span class="badge text-bg-light border">Stok: @product.ProductStock</span>
                                         <span class="product-id">#@product.ProductId</span>
                                     </div>
+                                    <a class="btn btn-sm btn-outline-success mt-3" href="@Url.Action("EditProduct", "AdminPanel", new { id = product.ProductId })">Ürünü düzenle</a>
                                 </div>
                             </article>
                         </div>
@@ -73,14 +92,16 @@
                                 <th scope="col">Ürün</th>
                                 <th scope="col">Açıklama</th>
                                 <th scope="col">Fiyat</th>
+                                <th scope="col">Stok</th>
                                 <th scope="col">Durum</th>
                                 <th scope="col">Ürün No</th>
+                                <th scope="col">İşlem</th>
                             </tr>
                         </thead>
                         <tbody>
                             @if (Model == null || !Model.Any())
                             {
-                                <tr><td class="products-table-empty" colspan="5">Listelenecek ürün bulunamadı.</td></tr>
+                                <tr><td class="products-table-empty" colspan="7">Listelenecek ürün bulunamadı.</td></tr>
                             }
                             else
                             {
@@ -90,8 +111,19 @@
                                         <th scope="row">@(product.ProductName ?? "İsimsiz ürün")</th>
                                         <td>@(string.IsNullOrWhiteSpace(product.ProductInfo) ? "—" : product.ProductInfo)</td>
                                         <td class="product-table-price">@(string.IsNullOrWhiteSpace(product.ProductPrice) ? "Belirtilmedi" : product.ProductPrice) ₺</td>
+                                        <td>
+                                            @using (Html.BeginForm("UpdateProductStock", "AdminPanel", FormMethod.Post, new { @class = "d-flex align-items-center gap-2" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="productId" value="@product.ProductId" />
+                                                <label class="visually-hidden" for="stock-@product.ProductId">@product.ProductName stok adedi</label>
+                                                <input class="form-control form-control-sm mw-100" id="stock-@product.ProductId" type="number" name="productStock" value="@product.ProductStock" min="0" step="1" required />
+                                                <button class="btn btn-sm btn-outline-success" type="submit">Kaydet</button>
+                                            }
+                                        </td>
                                         <td><span class="product-status-badge @(product.ProductStatus ? "is-active" : "is-inactive")">@(product.ProductStatus ? "Aktif" : "Pasif")</span></td>
                                         <td class="product-id">#@product.ProductId</td>
+                                        <td><a class="btn btn-sm btn-outline-success" href="@Url.Action("EditProduct", "AdminPanel", new { id = product.ProductId })">Düzenle</a></td>
                                     </tr>
                                 }
                             }

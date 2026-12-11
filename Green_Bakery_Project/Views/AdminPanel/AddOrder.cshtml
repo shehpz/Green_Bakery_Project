@@ -1,0 +1,97 @@
+﻿@model Green_Bakery_Project.Models.Shop.Order
+@using Green_Bakery_Project.Models.Shop
+@using System.Collections.Generic
+@using System.Linq
+
+@{
+    ViewBag.Title = "Yeni Sipariş";
+    Layout = "~/Views/Shared/Admin_Panel_Layout.cshtml";
+    var products = ViewBag.Products as IEnumerable<Product> ?? Enumerable.Empty<Product>();
+    var selectedProductQuantities = ViewBag.SelectedProductQuantities as IDictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<section class="container-fluid px-0" aria-labelledby="add-order-title">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="text-success fw-semibold text-uppercase small">Mağaza yönetimi</span>
+            <h1 id="add-order-title" class="h2 mt-1 mb-1">Yeni sipariş</h1>
+            <p class="text-secondary mb-0">Her ürün için almak istediğiniz adedi ayrı ayrı seçin.</p>
+        </div>
+        <a class="btn btn-outline-secondary" href="@Url.Action("Orders", "AdminPanel")">Siparişlere dön</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-9 col-xxl-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3 p-md-4">
+                    @using (Html.BeginForm("AddOrder", "AdminPanel", FormMethod.Post, new { @class = "row g-3" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(false, "Lütfen aşağıdaki bilgileri kontrol edin.", new { @class = "alert alert-danger" })
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(order => order.CustomerId, "Müşteri", new { @class = "form-label" })
+                            @Html.DropDownListFor(order => order.CustomerId, (IEnumerable<SelectListItem>)ViewBag.CustomerOptions, "Müşteri seçin", new { @class = "form-select mw-100", required = "required" })
+                            @Html.ValidationMessageFor(order => order.CustomerId, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <fieldset class="col-12">
+                            <legend class="form-label">Ürünler</legend>
+                            @if (!products.Any(product => product.ProductStock > 0))
+                            {
+                                <div class="alert alert-warning mb-2">
+                                    Stokta ürün bulunmuyor. <a href="@Url.Action("Products", "AdminPanel")">Ürün listesinden stokları güncelleyin.</a>
+                                </div>
+                            }
+                            @if (products.Any())
+                            {
+                                <div class="row g-2">
+                                    @foreach (var product in products)
+                                    {
+                                        <div class="col-12 col-sm-6">
+                                            <div class="border rounded p-3 h-100">
+                                                <label class="form-label fw-semibold mb-1" for="product-quantity-@product.ProductId">@product.ProductName</label>
+                                                <div class="d-flex align-items-center justify-content-between gap-3">
+                                                    <span class="small text-secondary">@product.ProductPrice ₺ · Stok: @product.ProductStock</span>
+                                                    <input class="form-control form-control-sm mw-100" id="product-quantity-@product.ProductId" type="number" name="productQuantities[@product.ProductId]" value="@(selectedProductQuantities.ContainsKey(product.ProductId) ? selectedProductQuantities[product.ProductId] : 0)" min="0" max="@product.ProductStock" step="1" @(product.ProductStock == 0 ? "disabled" : "") aria-label="@product.ProductName adet" />
+                                                </div>
+                                                @if (product.ProductStock == 0)
+                                                {
+                                                    <span class="small text-danger">Stokta yok</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-secondary mb-2">Satışa açık ürün bulunmuyor.</div>
+                            }
+                            @Html.ValidationMessage("productQuantities", "", new { @class = "text-danger small d-block mt-1" })
+                        </fieldset>
+
+                        <div class="col-12">
+                            @Html.LabelFor(order => order.Address, "Teslimat adresi", new { @class = "form-label" })
+                            @Html.TextAreaFor(order => order.Address, 3, 0, new { @class = "form-control mw-100", placeholder = "Teslimat adresini girin", required = "required" })
+                            @Html.ValidationMessageFor(order => order.Address, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                @Html.CheckBoxFor(order => order.IsGift, new { @class = "form-check-input" })
+                                @Html.LabelFor(order => order.IsGift, "Hediye siparişi", new { @class = "form-check-label" })
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                            <button class="btn btn-success" type="submit" @(products.Any(product => product.ProductStock > 0) ? "" : "disabled")>Siparişi oluştur</button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Orders", "AdminPanel")">İptal</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

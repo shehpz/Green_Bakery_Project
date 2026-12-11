@@ -6,20 +6,30 @@
     var orders = Model == null ? Enumerable.Empty<Green_Bakery_Project.Models.Shop.Order>() : Model;
     var orderList = orders.ToList();
     var customerCount = orderList.Where(order => order.Customer != null).Select(order => order.Customer.UserId).Distinct().Count();
-    var productCount = orderList.Sum(order => order.Products == null ? 0 : order.Products.Count);
+    var productCount = orderList.Sum(order => order.Quantity);
 
     ViewBag.Title = "Siparişler";
     Layout = "~/Views/Shared/Admin_Panel_Layout.cshtml";
 }
 
 <section class="orders-page" aria-labelledby="orders-title">
+    @if (TempData["OrderSuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["OrderSuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
     <div class="orders-heading">
         <div>
             <span class="orders-eyebrow">Mağaza yönetimi</span>
             <h1 id="orders-title">Siparişler</h1>
             <p>Müşteri siparişlerini ve siparişlerdeki ürünleri görüntüleyin.</p>
         </div>
-        <span class="orders-total"><strong>@orderList.Count</strong> sipariş</span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="orders-total"><strong>@orderList.Count</strong> sipariş</span>
+            <a class="btn btn-success" href="@Url.Action("AddOrder", "AdminPanel")">Yeni sipariş</a>
+        </div>
     </div>
 
     <div class="orders-stats" aria-label="Sipariş özeti">
@@ -77,7 +87,7 @@
                         foreach (var order in orderList)
                         {
                             var customerName = order.Customer == null || string.IsNullOrWhiteSpace(order.Customer.UserName) ? "Müşteri bilgisi yok" : order.Customer.UserName;
-                            var orderProducts = order.Products == null ? Enumerable.Empty<Green_Bakery_Project.Models.Shop.Product>() : order.Products;
+                            var orderProducts = order.OrderProducts == null ? Enumerable.Empty<Green_Bakery_Project.Models.Shop.OrderProduct>() : order.OrderProducts;
                             var orderProductCount = orderProducts.Count();
                             <tr class="order-row">
                                 <th scope="row"><span class="order-number">#@order.OrderId</span></th>
@@ -95,14 +105,15 @@
                                     else
                                     {
                                         <div class="order-products">
-                                            @foreach (var product in orderProducts)
+                                            @foreach (var orderProduct in orderProducts)
                                             {
-                                                <span class="order-product-chip">@(string.IsNullOrWhiteSpace(product.ProductName) ? "İsimsiz ürün" : product.ProductName)</span>
+                                                var productName = orderProduct.Product == null || string.IsNullOrWhiteSpace(orderProduct.Product.ProductName) ? "İsimsiz ürün" : orderProduct.Product.ProductName;
+                                                <span class="order-product-chip">@productName × @orderProduct.Quantity</span>
                                             }
                                         </div>
                                     }
                                 </td>
-                                <td class="text-end"><span class="order-item-count">@orderProductCount</span></td>
+                                <td class="text-end"><span class="order-item-count">@order.Quantity</span></td>
                             </tr>
                         }
                         <tr id="ordersNoResults" hidden>

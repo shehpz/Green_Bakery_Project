@@ -199,6 +199,9 @@
     <Content Include="Views\AdminPanel\Dashboard.cshtml" />
     <Content Include="Views\AdminPanel\Products.cshtml" />
     <Content Include="Views\AdminPanel\Orders.cshtml" />
+    <Content Include="Views\AdminPanel\AddOrder.cshtml" />
+    <Content Include="Views\AdminPanel\AddProduct.cshtml" />
+    <Content Include="Views\AdminPanel\EditProduct.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
